@@ -1,6 +1,6 @@
 # Fonts Keyboard
 
-English QWERTY input method for Android 8.0 and later. Pick a style, then type directly into the active app. Normal stays pinned while the other styles scroll sideways.
+British English (en-GB) is the only keyboard language. The QWERTY layout supports Android 8.0 and later. Pick a style, then type directly into the active app. Normal stays pinned while the other styles scroll sideways.
 
 | Style | Sample |
 | --- | --- |
@@ -15,7 +15,7 @@ English QWERTY input method for Android 8.0 and later. Pick a style, then type d
 | Circle | Ⓗⓔⓛⓛⓞ ①②③ |
 | Wide | Ｈｅｌｌｏ １２３ |
 
-Styles replace ASCII letters and, where available, digits with Unicode equivalents. Existing text stays unchanged. Some devices lack glyphs. Some services normalize these characters, and screen readers may announce their mathematical names. Use Normal for searchable or accessible text.
+Styles replace ASCII letters and, where available, digits with Unicode equivalents. Existing text stays unchanged. Some devices lack glyphs. Some services normalise these characters, and screen readers may announce their mathematical names. Use Normal for searchable or accessible text.
 
 ## Install and use
 
@@ -23,7 +23,7 @@ Styles replace ASCII letters and, where available, digits with Unicode equivalen
 2. Tap Enable Fonts Keyboard, switch it on in Android settings, and return.
 3. Tap Choose your keyboard, select Fonts Keyboard and try the practice field.
 
-Tap Shift once for uppercase or twice quickly for Caps Lock. Hold Backspace to repeat. Hold Space for Android’s keyboard picker. Use ?123 for digits and punctuation, then =< for more symbols. Tap ☺ for emoji. Capitalization and Enter follow the editor’s settings. There is no predictive typing, swipe typing or autocorrect.
+Tap Shift once for uppercase or twice quickly for Caps Lock. Hold Backspace to repeat. Hold Space for Android’s keyboard picker. Use ?123 for digits, £ and punctuation, then =< for more symbols. Tap ☺ for emoji. Capitalisation and Enter follow the editor’s settings. There is no predictive typing, swipe typing or autocorrect.
 
 ## Privacy
 
@@ -41,6 +41,9 @@ adb install -r build/fonts-keyboard.apk
 The script runs the Unicode tests before packaging, creates a local debug key on first use and verifies the signed APK. Keep that key private and reuse it for updates. For an Eclipse compiler build set ECJ to the absolute path of the ECJ jar. No Gradle or external app libraries are required.
 
 ### Device smoke test
+
+- Confirm Android lists only English (United Kingdom). Check £ on the first symbols page and $ on the second.
+- With three-button and gesture navigation, check Space, punctuation and Enter in portrait and landscape. Switch between text and number fields and check that the bottom gap stays constant.
 
 - In the practice field, mix Normal, Outline and Typewriter. Check the exceptional letters CHNPQRZ, italic h and circled zero.
 - Select several letters and replace them. Backspace through styled letters and emoji and hold to repeat.

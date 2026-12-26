@@ -12,6 +12,7 @@ if [[ -n "${ECJ:-}" ]]; then compiler=(java -jar "$ECJ"); fi
 "${compiler[@]}" -encoding UTF-8 -source 8 -target 8 -proc:none -classpath "$android" -d "$out/classes" src/com/mjaggard/fonts/*.java
 "${compiler[@]}" -encoding UTF-8 -source 8 -target 8 -proc:none -classpath "$out/classes" -d "$out" tests/*.java
 java -cp "$out:$out/classes" com.mjaggard.fonts.StyleTest
+java -cp "$out:$out/classes" com.mjaggard.fonts.NavigationSpaceTest
 "$tools/aapt2" compile --dir res -o "$out/res.zip"
 "$tools/aapt2" link -I "$android" --manifest AndroidManifest.xml -o "$out/app.apk" "$out/res.zip"
 "$tools/d8" --lib "$android" --min-api 26 --output "$out" "$out"/classes/com/mjaggard/fonts/*.class

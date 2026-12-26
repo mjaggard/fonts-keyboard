@@ -23,11 +23,58 @@ public class Keyboard extends InputMethodService {
     @Override public boolean onEvaluateFullscreenMode() { return false; }
 
     @Override public View onCreateInputView() {
-        panel = column();
+        panel = new LinearLayout(this) {
+            private final int[] position = new int[2];
+            private final ViewTreeObserver.OnGlobalLayoutListener fitBars =
+                    () -> fitNavigationBars(this, position);
+
+            @Override protected void onAttachedToWindow() {
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnGlobalLayoutListener(fitBars);
+                requestApplyInsets();
+            }
+
+            @Override protected void onDetachedFromWindow() {
+                getViewTreeObserver().removeOnGlobalLayoutListener(fitBars);
+                super.onDetachedFromWindow();
+            }
+        };
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.requestLayout();
+            return insets;
+        });
         panel.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         panel.setBackgroundColor(BASE);
         panel.setPadding(dp(3), dp(3), dp(3), dp(5));
         return panel;
+    }
+
+    @SuppressWarnings("deprecation")
+    private void fitNavigationBars(View view, int[] position) {
+        // The IME framework may consume insets before they reach the input view.
+        WindowInsets insets = view.getRootWindowInsets();
+        if (insets == null || view.getHeight() == 0) return;
+        int left, right, bottom;
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            android.graphics.Insets bars = insets.getInsetsIgnoringVisibility(
+                    WindowInsets.Type.navigationBars() | WindowInsets.Type.displayCutout());
+            left = bars.left;
+            right = bars.right;
+            bottom = bars.bottom;
+        } else {
+            left = insets.getSystemWindowInsetLeft();
+            right = insets.getSystemWindowInsetRight();
+            bottom = insets.getSystemWindowInsetBottom();
+        }
+
+        View root = view.getRootView();
+        view.getLocationInWindow(position);
+        int rightGap = root.getWidth() - position[0] - view.getWidth();
+        int bottomGap = root.getHeight() - position[1] - view.getHeight();
+        view.setPadding(dp(3) + NavigationSpace.extra(left, position[0]), dp(3),
+                dp(3) + NavigationSpace.extra(right, rightGap),
+                dp(5) + NavigationSpace.extra(bottom, bottomGap));
     }
 
     @Override public void onStartInputView(EditorInfo info, boolean restarting) {
@@ -161,14 +208,14 @@ public class Keyboard extends InputMethodService {
                         .setContentDescription(lock ? "Caps lock" : "Shift");
                 characters(last, abc.substring(19));
             } else if (page == 3) {
-                characters(first, "~`|•√π÷×£€");
+                characters(first, "~`|•√π÷×$€");
                 characters(middle, "{}[]=<>^\\");
                 button(last, "123", 1.5f, ALT, () -> show(1));
                 characters(last, "¥¢©®°§…");
             } else {
                 if (page == 1) button(last, "=<", 1.5f, ALT, () -> show(3));
                 characters(first, page == 1 ? "1234567890" : "😀😂😍😎😊😅😢😮");
-                characters(middle, page == 1 ? "@#$%&-+()/" : "👍🙏🔥🎉💜✨🚀✅");
+                characters(middle, page == 1 ? "@#£%&-+()/" : "👍🙏🔥🎉💜✨🚀✅");
                 characters(last, page == 1 ? "*\"':;!?_" : "😄😉😁🥳🤔😆😋");
             }
             delete(last);
